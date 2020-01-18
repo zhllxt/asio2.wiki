@@ -1,3 +1,20 @@
+```c++
+测试rpc的远程函数为:std::string echo(std::string a)
+
+参数std::string为128长度的字符:std::string str(128, 'A');
+
+由于rpc是依赖在tcp的基础上实现的,所以其它的性能测试我也懒得做了.
+
+rpc测试的硬件参数:内存8G,cpu(i5 4590)4核3.30GHZ.
+
+rest_rpc和asio2测试所用的asio均为1.12.2版本.
+
+为什么不用别的rpc库测试?因为其它库的测试代码不会写,rest_rpc简单好写.
+
+我也在本机简单做过和最基本的asio性能测试的比较([asio自带性能测试在这里](https://github.com/chriskohlhoff/asio/tree/master/asio/src/tests/performance)),
+效率几乎没有差别,所以经过封装后的asio2效率也基本没有下降.
+```
+
 ## asio2的测试代码:
 ##### server:
 ```c++
