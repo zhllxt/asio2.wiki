@@ -46,19 +46,15 @@ std::string echo(std::string a)
 	return a;
 }
 
-void run_rpc_server(std::string_view host, std::string_view port)
+int main(int argc, char *argv[])
 {
 	asio2::rpc_server server;
 
 	server.bind("echo", echo);
-	server.start(host, port, asio2::use_dgram);
+	server.start("0.0.0.0", "8080", asio2::use_dgram);
 
 	while (std::getchar() != '\n');
-}
 
-int main(int argc, char *argv[])
-{
-	run_rpc_server("0.0.0.0", "8080");
 	return 0;
 };
 ```
@@ -71,7 +67,7 @@ std::string str(128, 'A');
 
 std::function<void()> sender;
 
-void run_rpc_client(std::string_view host, std::string_view port)
+int main(int argc, char *argv[])
 {
 	asio2::rpc_client client;
 
@@ -89,15 +85,10 @@ void run_rpc_client(std::string_view host, std::string_view port)
 		sender();
 	});
 
-	client.start(host, port, asio2::use_dgram);
+	client.start("127.0.0.1", "8080", asio2::use_dgram);
 
 	while (std::getchar() != '\n');
-}
 
-
-int main(int argc, char *argv[])
-{
-	run_rpc_client("127.0.0.1", "8080");
 	return 0;
 };
 ```
