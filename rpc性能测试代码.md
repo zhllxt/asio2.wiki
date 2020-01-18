@@ -13,8 +13,7 @@ rest_rpc在这里:https://github.com/qicosmos/rest_rpc
 测试的时间为2020-01-18直接下载的rest_rpc的master版本,
 rest_rpc的版本为:https://github.com/qicosmos/rest_rpc/tree/e91d5f783888b148d58afd6eb45722507f95b803
 asio2的版本为:https://github.com/zhllxt/asio2/tree/9f10555cfdd58026614907e5737f70a6608aa34c
-因为asio2的这个版本改进了tcp::dgram的性能,这个版本之前的版本是不行的,
-由于tcp::dgram存在问题,导致rpc性能比rest_rpc要低.
+因为asio2的这个版本改进了tcp::dgram的性能,这个版本之前的版本是不行的,之前版本由于tcp::dgram存在问题,导致rpc性能比rest_rpc要低.
 
 我也在本机简单做过和最基本的asio性能测试的比较([asio自带性能测试在这里]
 (https://github.com/chriskohlhoff/asio/tree/master/asio/src/tests/performance)),
