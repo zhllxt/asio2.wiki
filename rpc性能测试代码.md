@@ -19,6 +19,8 @@ asio2的版本为:https://github.com/zhllxt/asio2/tree/9f10555cfdd58026614907e57
 (https://github.com/chriskohlhoff/asio/tree/master/asio/src/tests/performance)),
 效率几乎没有差别,所以经过封装后的asio2效率也基本没有下降.
 
+也对asio2的udp做了一个简单的qps测试,数据大小64字节,测试结果比asio自带的udp示例的qps低了约1%到2%之间.
+
 由于rpc是依赖在tcp的基础上实现的,所以其它的性能测试我也懒得做了.
 包括这里也只做了单连接的本地测试,其它的测试也不想做了,只要经过封装后
 的asio2性能没有发现下降很厉害就行了.
